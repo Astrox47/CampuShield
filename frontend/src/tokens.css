@@ -1,0 +1,175 @@
+/*
+ * CampuShield Design Tokens — Single source of truth for all colors (except untouched 3D scene).
+ * Strict 60 / 30 / 10 palette:
+ *   - 60% Warm Ivory   #FAF6EC
+ *   - 30% Dark Navy    #0F2942
+ *   - 10% Golden Amber #D99B16 (chrome ONLY — never status, never text on ivory)
+ * Severity & alert colors are preserved unchanged from the original prototype.
+ */
+
+:root {
+  /* Core brand palette */
+  --ivory: #FAF6EC;
+  --ivory-raised: #FFFDF8;
+  --ivory-subtle: #F2ECE0;
+  --ivory-border: #DCD3C0;
+  --ivory-border-strong: #C5BA9F;
+
+  --navy: #0F2942;
+  --navy-deep: #0A1D2F;
+  --navy-raised: #163656;
+  --navy-hover: #1D4266;
+  --navy-border: #244869;
+  --navy-muted: #475D73;
+  --navy-on-dark-muted: #B7C4D1;
+
+  --amber: #D99B16;
+  --amber-hover: #E2AA2C;
+  --amber-soft: color-mix(in srgb, var(--amber) 14%, transparent);
+
+  /* Original mark fidelity colors (used ONLY on ivory surfaces in logo-mark / logo-full) */
+  --brand-mark-navy: #112540;
+  --brand-mark-gold: #D1B289;
+
+  /* Unchanged original severity & alert colors — Light */
+  --sev-critical-light: #B42318;
+  --sev-medium-light: #8A5300;
+  --sev-ok-light: #067647;
+  --sev-muted-light: #5B626C;
+
+  /* Unchanged original severity & alert colors — Dark */
+  --sev-critical-dark: #F97066;
+  --sev-medium-dark: #F2B441;
+  --sev-ok-dark: #5FD39A;
+  --sev-muted-dark: #9BA3AE;
+
+  /* Font stacks */
+  --font-ui: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Shadows & radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --shadow-none: none;
+  --shadow-subtle: 0 1px 2px color-mix(in srgb, var(--navy) 8%, transparent);
+  --shadow-drawer: -8px 0 24px color-mix(in srgb, var(--navy-deep) 24%, transparent);
+  --shadow-overlay: color-mix(in srgb, var(--navy-deep) 58%, transparent);
+}
+
+/* Light theme: Warm Ivory dominant (60%), Navy shell/headers/widgets (30%), Golden Amber chrome (10%) */
+.cs {
+  --bg: var(--ivory);
+  --p: var(--ivory-raised);
+  --surface-subtle: var(--ivory-subtle);
+  --l: var(--ivory-border);
+  --l-strong: var(--ivory-border-strong);
+  --i: var(--navy);
+  --d: var(--navy-muted);
+  --sel: var(--ivory-subtle);
+
+  /* Accent chrome tokens */
+  --accent: var(--amber);
+  --accent-hover: var(--amber-hover);
+  --accent-on-fill: var(--navy);
+  --accent-on-dark: var(--amber);
+  --accent-text: var(--navy); /* Never amber text on ivory */
+  /* Safe alias for untouched CampusScene Html tags */
+  --a: var(--accent-text);
+
+  /* Surface-aware Logo tokens (auto switches full-color on ivory vs reversed on navy) */
+  --logo-primary: var(--brand-mark-navy);
+  --logo-secondary: var(--brand-mark-gold);
+  --logo-wordmark: var(--brand-mark-navy);
+
+  /* Shell & dark-widget tokens (always Navy in both themes) */
+  --shell-bg: var(--navy);
+  --shell-deep: var(--navy-deep);
+  --shell-raised: var(--navy-raised);
+  --shell-hover: var(--navy-hover);
+  --shell-border: var(--navy-border);
+  --shell-fg: var(--ivory);
+  --shell-muted: var(--navy-on-dark-muted);
+
+  /* Preserved severity tokens */
+  --c: var(--sev-critical-light);
+  --m: var(--sev-medium-light);
+  --o: var(--sev-ok-light);
+  --sev-muted: var(--sev-muted-light);
+  --sev-pill-base: var(--ivory-raised);
+  --danger-fg: var(--ivory-raised);
+
+  /* Severity colors on dark navy surfaces (even in light theme) */
+  --c-on-dark: var(--sev-critical-dark);
+  --m-on-dark: var(--sev-medium-dark);
+  --o-on-dark: var(--sev-ok-dark);
+  --sev-muted-on-dark: var(--sev-muted-dark);
+
+  /* Chart tokens */
+  --chart-navy: var(--navy);
+  --chart-navy-tint: var(--navy-muted);
+  --chart-ivory-tint: var(--ivory-border-strong);
+  --chart-amber: var(--amber);
+  --chart-grid: var(--ivory-border);
+
+  /* Focus rings */
+  --focus-ring: var(--amber);
+  --focus-ring-on-amber: var(--navy);
+
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--i);
+  font: 13.5px/1.45 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark theme: Dark Navy dominant, raised navy cards, ivory text, Golden Amber accent */
+.cs.dk {
+  --bg: var(--navy-deep);
+  --p: var(--navy-raised);
+  --surface-subtle: var(--navy);
+  --l: var(--navy-border);
+  --l-strong: var(--navy-hover);
+  --i: var(--ivory);
+  --d: var(--navy-on-dark-muted);
+  --sel: var(--navy-hover);
+
+  --accent-text: var(--amber); /* Amber text IS allowed on navy surfaces (>5.1:1) */
+  --a: var(--accent-text);
+
+  --shell-bg: var(--navy);
+  --shell-deep: var(--navy-deep);
+  --shell-raised: var(--navy-raised);
+  --shell-hover: var(--navy-hover);
+  --shell-border: var(--navy-border);
+  --shell-fg: var(--ivory);
+  --shell-muted: var(--navy-on-dark-muted);
+
+  --c: var(--sev-critical-dark);
+  --m: var(--sev-medium-dark);
+  --o: var(--sev-ok-dark);
+  --sev-muted: var(--sev-muted-dark);
+  --sev-pill-base: var(--navy);
+  --danger-fg: var(--navy-deep);
+
+  --chart-navy: var(--ivory);
+  --chart-navy-tint: var(--navy-on-dark-muted);
+  --chart-ivory-tint: var(--navy-border);
+  --chart-amber: var(--amber);
+  --chart-grid: var(--navy-border);
+
+  --logo-primary: var(--ivory);
+  --logo-secondary: var(--amber);
+  --logo-wordmark: var(--ivory);
+}
+
+/* Any Navy surface in Light theme also triggers reversed logo automatically */
+.cs .cs-rail,
+.cs .cs-topbar,
+.cs .cs-page-header,
+.cs .p-navy,
+.cs .cs-terminal,
+.cs [data-surface="navy"] {
+  --logo-primary: var(--ivory);
+  --logo-secondary: var(--amber);
+  --logo-wordmark: var(--ivory);
+}

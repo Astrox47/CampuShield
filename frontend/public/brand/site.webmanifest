@@ -1,0 +1,27 @@
+{
+  "name": "CampuShield",
+  "short_name": "CampuShield",
+  "description": "Context-aware university security operations platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0F2942",
+  "background_color": "#FAF6EC",
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

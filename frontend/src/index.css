@@ -1,0 +1,498 @@
+@import "./tokens.css";
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-ivory-raised: var(--ivory-raised);
+  --color-ivory-subtle: var(--ivory-subtle);
+  --color-ivory-border: var(--ivory-border);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-raised: var(--navy-raised);
+  --color-navy-hover: var(--navy-hover);
+  --color-navy-border: var(--navy-border);
+  --color-amber: var(--amber);
+  --color-amber-hover: var(--amber-hover);
+
+  --color-canvas: var(--bg);
+  --color-panel: var(--p);
+  --color-subtle: var(--surface-subtle);
+  --color-line: var(--l);
+  --color-ink: var(--i);
+  --color-muted: var(--d);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-on-fill);
+
+  --color-sev-critical: var(--c);
+  --color-sev-medium: var(--m);
+  --color-sev-ok: var(--o);
+  --color-sev-muted: var(--sev-muted);
+
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-mono);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.cs code,
+.cs pre,
+.cs .mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+/* Surface panel */
+.cs .p {
+  background: var(--p);
+  border: 1px solid var(--l);
+  border-radius: var(--radius-md);
+}
+
+.cs .p-navy {
+  background: var(--shell-bg);
+  color: var(--shell-fg);
+  border: 1px solid var(--shell-border);
+  border-radius: var(--radius-md);
+}
+
+.cs .section-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d);
+}
+
+.cs .section-label-dark {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--shell-muted);
+}
+
+/* Form controls */
+.cs button,
+.cs input,
+.cs select,
+.cs textarea {
+  font: inherit;
+  color: var(--i);
+  background: var(--p);
+  border: 1px solid var(--l);
+  border-radius: var(--radius-sm);
+  min-height: 34px;
+  padding: 0 11px;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.cs input:not([type="checkbox"]),
+.cs select,
+.cs textarea {
+  background: var(--p);
+  border-color: var(--l-strong);
+}
+
+.cs input[type="checkbox"] {
+  min-height: 16px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.cs textarea {
+  padding: 8px 11px;
+  min-height: 64px;
+}
+
+.cs button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cs button:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--l-strong);
+}
+
+.cs button:disabled {
+  color: var(--d);
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+/* Primary Golden Amber CTA — navy text for 6.11:1 contrast, dark focus ring on amber fill */
+.cs button.go,
+.cs button.btn-amber {
+  background: var(--accent);
+  color: var(--accent-on-fill);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.cs button.go:hover:not(:disabled),
+.cs button.btn-amber:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.cs button.go:focus-visible,
+.cs button.btn-amber:focus-visible {
+  outline: 2px solid var(--focus-ring-on-amber);
+  outline-offset: 2px;
+}
+
+.cs button.btn-danger {
+  background: var(--c);
+  color: var(--danger-fg);
+  border-color: var(--c);
+  font-weight: 600;
+}
+
+.cs button.btn-danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.cs button.btn-danger-outline {
+  background: transparent;
+  color: var(--c);
+  border-color: var(--c);
+  font-weight: 500;
+}
+
+.cs button.btn-danger-outline:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+}
+
+.cs button.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.cs button.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--l);
+}
+
+.cs button.btn-navy {
+  background: var(--shell-bg);
+  color: var(--shell-fg);
+  border-color: var(--shell-border);
+}
+
+.cs button.btn-navy:hover:not(:disabled) {
+  background: var(--shell-hover);
+  border-color: var(--accent);
+}
+
+.cs button.btn-on-navy {
+  background: var(--shell-raised);
+  color: var(--shell-fg);
+  border-color: var(--shell-border);
+}
+
+.cs button.btn-on-navy:hover:not(:disabled) {
+  background: var(--shell-hover);
+  border-color: var(--accent);
+}
+
+/* Global accessible 2px amber focus ring with offset */
+.cs :focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Compact OpenCTI-style tables */
+.cs table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.cs th,
+.cs td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--l);
+  vertical-align: middle;
+}
+
+.cs th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--d);
+  font-weight: 600;
+  background: var(--surface-subtle);
+  white-space: nowrap;
+}
+
+.cs tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--surface-subtle) 55%, transparent);
+}
+
+.cs tbody tr.row {
+  cursor: pointer;
+}
+
+.cs tbody tr.row:hover,
+.cs tbody tr:hover {
+  background: var(--surface-subtle);
+}
+
+.cs tbody tr.sel {
+  background: var(--sel);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+/* Tabs */
+.cs .tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  border-bottom: 1px solid var(--l);
+}
+
+.cs .tab-btn {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  min-height: 38px;
+  padding: 0 14px;
+  font-weight: 500;
+  color: var(--d);
+  border-bottom: 2px solid transparent;
+}
+
+.cs .tab-btn:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  color: var(--i);
+}
+
+.cs .tab-btn.active {
+  color: var(--i);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+/* Entity chips & label chips */
+.cs .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--l);
+  background: var(--surface-subtle);
+  color: var(--i);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cs .chip-navy {
+  background: var(--shell-raised);
+  border-color: var(--shell-border);
+  color: var(--shell-fg);
+}
+
+.cs .cs-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+/* Left expanding icon rail */
+.cs-rail {
+  width: 64px;
+  background: var(--shell-bg);
+  color: var(--shell-fg);
+  border-right: 1px solid var(--shell-border);
+  transition: width 180ms ease;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 40;
+}
+
+.cs-rail.expanded,
+.cs-rail:hover,
+.cs-rail:focus-within {
+  width: 220px;
+}
+
+.cs-rail button.rail-brand-btn {
+  height: 56px;
+  min-height: 56px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--shell-border);
+  border-radius: 0;
+  background: var(--shell-deep);
+  color: var(--shell-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cs-rail button.rail-brand-btn:hover:not(:disabled) {
+  background: var(--shell-deep);
+  border-bottom-color: var(--shell-border);
+}
+
+.cs-rail.expanded button.rail-brand-btn,
+.cs-rail:hover button.rail-brand-btn,
+.cs-rail:focus-within button.rail-brand-btn {
+  justify-content: flex-start;
+  padding: 0 16px;
+}
+
+.cs-rail .rail-label {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 150ms ease, transform 150ms ease;
+  white-space: nowrap;
+}
+
+.cs-rail.expanded .rail-label,
+.cs-rail:hover .rail-label,
+.cs-rail:focus-within .rail-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.cs-topbar-mobile-brand {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cs-rail {
+    display: none;
+  }
+  .cs-topbar-mobile-brand {
+    display: inline-flex;
+    align-items: center;
+  }
+  .cs-topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 14px;
+  }
+}
+
+@media print {
+  .cs-rail,
+  .cs-topbar,
+  .cs-fab {
+    display: none !important;
+  }
+}
+
+.cs-rail button.rail-item {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 20px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--shell-muted);
+  font-weight: 500;
+  gap: 14px;
+}
+
+.cs-rail button.rail-item:hover:not(:disabled) {
+  background: var(--shell-raised);
+  color: var(--shell-fg);
+}
+
+.cs-rail button.rail-item.active {
+  background: var(--shell-raised);
+  color: var(--shell-fg);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+/* Navy top bar */
+.cs-topbar {
+  background: var(--shell-bg);
+  color: var(--shell-fg);
+  border-bottom: 1px solid var(--shell-border);
+  height: 56px;
+  min-height: 56px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* Page header band (navy) */
+.cs-page-header {
+  background: var(--shell-bg);
+  color: var(--shell-fg);
+  border-bottom: 1px solid var(--shell-border);
+  padding: 14px 20px;
+}
+
+/* Navy terminal panel (Live Raw Telemetry) */
+.cs-terminal {
+  background: var(--shell-deep);
+  color: var(--shell-fg);
+  border: 1px solid var(--shell-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* Floating create button (+) */
+.cs-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  z-index: 45;
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Skeleton shimmer */
+@keyframes cs-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+
+.cs-skeleton {
+  background: var(--surface-subtle);
+  border-radius: var(--radius-sm);
+  animation: cs-pulse 1.4s ease-in-out infinite;
+}
+
+/* Subtle live dot pulse */
+@keyframes cs-live-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.cs-live-dot {
+  animation: cs-live-dot 2s ease-in-out infinite;
+}
